@@ -6,10 +6,10 @@
 	-> RDD Transformations & Actions
 	-> Shared variables
    Spark Submit command
-   Spark SQL
+   Spark SQL 
 	-> DataFrame Operations
 	-> Integrations - RDBMS & Hive
-   Spark Streaming
+   Spark Streaming API
 	-> Structured Streaming
 
   Materials
@@ -172,7 +172,7 @@
 
 	4. Executors
 		-> Receives the tasks from the Driver
-		-> All tasks run the same code but on different partitions of the data
+		-> All tasks run the same computation but on different partitions of the data
 		-> The status of tasks are reported to the driver. 
 
 
@@ -198,7 +198,7 @@
 
 		rdd1 = sc.textFile(<dataPath>, 4)
 
-		default Number of partitions: sc.defaultMinPartition
+		default minimum number of partitions: sc.defaultMinPartition
 		  sc.defaultMinPartition = 2, if number of cores >= 2
 					   1, otherwise
 
@@ -420,7 +420,6 @@
 		-> The number of partitions should be a multiple of number of cores
 
 
-
   RDD Actions
   -----------
 
@@ -448,28 +447,19 @@
 		rddWords.takeOrdered(20)
 		rddWords.takeOrdered(20, len)
 
-   7. takeSample(withReplacement, n, [seed])
 
-		with-replacement sampling
-			rdd1.takeSample(True, 10)
-			rdd1.takeSample(True, 10, 45645)    # 45645 is a seed
-
-		without-replacement sampling
-			rdd1.takeSample(False, 10)
-			rdd1.takeSample(False, 10, 45645)   # 45645 is a seed
-
-   8. countByValue
+   7. countByValue
 
 
-   9. countByKey
+   8. countByKey
 
 
-   10. foreach => P: function;
+   9. foreach => P: function;
 		  Returns nothing. 
 		  Executes the function on all objects of the RDD.
 
 
-   11. saveAsSequenceFile
+   10. saveAsSequenceFile
 
 	rddWc.saveAsSequenceFile("/FileStore/output/seq")
 
@@ -1269,19 +1259,6 @@
 	ForEachBatch sink
 	ForEach sink 
 	Memory sink
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
